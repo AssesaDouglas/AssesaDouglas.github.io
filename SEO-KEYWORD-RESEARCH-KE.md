@@ -333,12 +333,12 @@ These are not commitments. Each requires Douglas's confirmation of genuine exper
 
 ### `/fleet-management-software-kenya/`
 
-**Title tag (draft):** Fleet Management Software Kenya | GPS Vehicle Tracking  
-**H1:** Fleet Management Software and GPS Vehicle Tracking in Kenya  
-**Meta description (draft):** Manage vehicles, drivers, trips, fuel, maintenance, delivery evidence and cost per trip. FlitTrak subscriptions from KES 300 per truck.  
-**Primary and secondary keywords:** fleet management software kenya, vehicle tracking system kenya, vehicle tracking software kenya, gps vehicle tracking kenya  
-**Sections:** Vehicle and driver records; Trips and route visibility; Fuel and maintenance; Delivery evidence; Cost per trip and fleet reporting; GPS and telematics (hardware-dependent); FlitTrak subscription at KES 300 per truck; FAQ  
-**Note:** Live commercial product. Keep the FlitTrak link and be precise about hardware dependencies.
+**Title tag (draft):** Fleet Management Software Kenya | No-Hardware GPS Tracking  
+**H1:** Fleet Management Software Kenya Without Tracking Hardware  
+**Meta description (draft):** FlitTrak fleet management software for Kenya: phone-based GPS tracking with no hardware, offline recording, trips, fuel and maintenance. From KES 300 per truck.  
+**Primary and secondary keywords:** fleet management software kenya, vehicle tracking system kenya, vehicle tracking software kenya, gps vehicle tracking kenya, no hardware gps tracking kenya, phone based vehicle tracking kenya, offline gps tracking kenya  
+**Sections:** Vehicle and driver records; Trips and route visibility; Fuel and maintenance; Delivery evidence; Cost per trip and fleet reporting; Phone-based GPS (no hardware), offline recording and actual vs estimated; FlitTrak subscription at KES 300 per truck; FAQ  
+**Note:** Live commercial product. Keep the FlitTrak trial link and be precise about the phone-based trade-off.
 
 ### `/property-management-software-kenya/`
 

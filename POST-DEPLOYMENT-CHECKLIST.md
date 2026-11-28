@@ -132,7 +132,7 @@ Use this to record the post-deployment checks. The site is static; there is no d
 - [ ] WhatsApp link opens with the prefilled message.
 - [ ] Phone reveal shows the number and WhatsApp link.
 - [ ] Email link opens the mail client.
-- [ ] FlitTrak link opens `https://fleet.computer.co.ke`.
+- [ ] FlitTrak trial link opens `https://fleet.computer.co.ke/signup.php`.
 - [ ] 404 recovery links open the correct service pages.
 
 ### Browser console

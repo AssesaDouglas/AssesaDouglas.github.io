@@ -50,7 +50,7 @@ A full QA pass covered eleven pages at 320, 375, 390, 768, 1024 and 1440 px: no 
 
 - The site is static HTML on GitHub Pages. There is no CMS, server-side rendering or database.
 - The enquiry form posts cross-origin to `https://computer.co.ke/portfolio-enquiry.php`. Live delivery was not tested during QA because that would send a real enquiry; it is a post-deployment check.
-- The weighing, fleet and M-Pesa pages state real dependencies rather than promising capabilities the site cannot confirm: hardware/protocol access, Safaricom Daraja credentials, production approval and third-party costs.
+- The weighing and M-Pesa pages state real dependencies rather than promising capabilities the site cannot confirm: hardware/protocol access, Safaricom Daraja credentials, production approval and third-party costs. The fleet page states the phone-based trade-off: no tracking hardware, but a phone left behind, switched off or denied location stops visibility.
 - The GTM container is configured and published (version 2): 14 Data Layer variables, 9 Custom Event triggers and 9 GA4 Event tags. The repository emits the matching `dataLayer` events.
 
 ---
@@ -64,7 +64,7 @@ A full QA pass covered eleven pages at 320, 375, 390, 768, 1024 and 1440 px: no 
 | 3 | `/cooperative-management-software-kenya/` | Cooperative management, farmer records and payouts |
 | 4 | `/farm-management-software-kenya/` | Farm management software / agricultural ERP |
 | 5 | `/agricultural-weighing-software-kenya/` | Weighbridge and produce-weighing software |
-| 6 | `/fleet-management-software-kenya/` | Fleet management software, fleet system, GPS tracking, telematics, cloud and enterprise fleet |
+| 6 | `/fleet-management-software-kenya/` | Fleet management software, phone-based GPS tracking, no tracking hardware, offline recording, cloud and enterprise fleet |
 | 7 | `/property-management-software-kenya/` | Property management, rent collection, arrears and maintenance |
 | 8 | `/client-portal-development-kenya/` | Client portal development, document workflows and approvals |
 | 9 | `/mpesa-api-integration-kenya/` | M-Pesa API integration, Daraja, STK Push, C2B and reconciliation |
@@ -84,7 +84,7 @@ The sitemap contains the ten indexable URLs. The 404 is deliberately excluded an
 | Cooperatives | cooperative management software Kenya | farmer records, produce collection, payouts, society management |
 | Farm | farm management software Kenya | agricultural ERP, crop and livestock records, cost per acre, farm inputs |
 | Weighing | weighbridge software Kenya | produce weighing software, scale integration, grading, deductions |
-| Fleet | fleet management software Kenya | fleet management system, vehicle tracking system, GPS fleet tracking, commercial fleet software, fleet telematics platform, cloud-based fleet management, enterprise fleet management solutions |
+| Fleet | fleet management software Kenya | fleet management system, phone-based GPS tracking, no-hardware fleet tracking, offline GPS recording, vehicle tracking system, GPS fleet tracking, commercial fleet software, fleet telematics platform, cloud-based fleet management, enterprise fleet management solutions |
 | Property | property management software Kenya | rental management, rent collection, arrears, maintenance, landlord systems |
 | Client portal | client portal development Kenya | document workflow, secure uploads, approvals, client accounts |
 | M-Pesa | M-Pesa API integration Kenya | Daraja, STK Push, C2B, payment reconciliation, M-Pesa records |
@@ -108,7 +108,7 @@ The sitemap contains the ten indexable URLs. The 404 is deliberately excluded an
 - Hero eyebrow: `Custom software development · Nairobi, Kenya`.
 - Six service cards with real destinations:
   - cooperative management
-  - FlitTrak fleet subscription
+  - FlitTrak fleet management page (trial CTA on the page)
   - ERP
   - property management
   - client portals
@@ -129,11 +129,11 @@ Each page follows one commercial structure:
 5. Kenyan operating context.
 6. Delivery process.
 7. Indicative pricing / pricing logic.
-8. Seven visible FAQs with matching `FAQPage` schema.
+8. Seven visible FAQs, or eight on the fleet page, with matching `FAQPage` schema.
 9. Related systems.
 10. Contact band with email and WhatsApp.
 
-The pages avoid generic filler and avoid claims that cannot be supported. The weighing, fleet and M-Pesa pages explicitly separate software scope from hardware, Safaricom access, production approval and third-party costs.
+The pages avoid generic filler and avoid claims that cannot be supported. The weighing and M-Pesa pages explicitly separate software scope from hardware, Safaricom access, production approval and third-party costs. The fleet page separates phone-based GPS recording from assumptions: no tracking hardware, but no visibility when the phone is off, left behind or denied location.
 
 ---
 
@@ -182,7 +182,7 @@ The pages avoid generic filler and avoid claims that cannot be supported. The we
 - ERP and cooperative pages gained a mobile `More service pages` group and reciprocal related links.
 - The homepage mobile menu has nine service links; service pages have seven in the grouped mobile block.
 - No indexable page is orphaned; every public URL is in the sitemap and reachable from at least one internal link.
-- FlitTrak remains the external fleet subscription route; the fleet page explains when a custom build is more appropriate.
+- FlitTrak remains the fleet subscription route; the fleet page explains when a custom build is more appropriate.
 
 ---
 
@@ -308,7 +308,7 @@ Remaining manual checks are in `POST-DEPLOYMENT-CHECKLIST.md`: Search Console su
 - The cooperative page title is 68 characters; it is within the QA limit but may truncate in some SERPs.
 - The 1200×630 social image is ~527 KB. It is not loaded by the page, but it is larger than necessary for social crawlers.
 - There is no backlink, local citation, Google Business Profile or content-marketing campaign in this scope.
-- Weighing, fleet and M-Pesa delivery depends on hardware, Safaricom access and third-party approvals.
+- Weighing and M-Pesa delivery depends on hardware, Safaricom access and third-party approvals. Fleet visibility depends on the driver's phone being present, charged and location-enabled.
 
 ### Recommended next opportunities
 
@@ -335,6 +335,8 @@ Remaining manual checks are in `POST-DEPLOYMENT-CHECKLIST.md`: Search Console su
 | `777fb4d` | Merged PR #1: SEO service pages, technical SEO and analytics |
 | `7978c93` | Added a temporary GTM-MN5QBKRT fallback container |
 | `d410691` | Removed the unused fallback; site uses only GTM-NJLGJNVT |
+| `40f692a` | Recorded published GTM version 2 and live checks |
+| this fleet-content commit | FlitTrak phone-based, no-hardware fleet page and homepage card |
 | this report commit | Implementation report and post-deployment checklist |
 
 **Branch:** `main`  
