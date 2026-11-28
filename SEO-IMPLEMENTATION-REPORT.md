@@ -2,8 +2,8 @@
 
 **Prepared for:** Douglas Assesa  
 **Site:** https://assesadouglas.github.io/  
-**Branch:** `seo/kenya-service-pages`  
-**Target:** `main` via pull request  
+**Branch:** `main` (deployed)  
+**Target:** GitHub Pages from `main`  
 **Date:** 28 November 2026
 
 > This report was prepared by an AI agent (OpenHands) on behalf of Douglas Assesa.
@@ -16,11 +16,11 @@ The site has been rebuilt around ten indexable pages: a commercial homepage and 
 
 Technical SEO was tightened: the social image was replaced with a correct 1200×630 card, canonical and sitemap URLs were aligned, language and Open Graph metadata were completed, the 404 page was turned into a recovery page, and `.nojekyll` plus a robots policy were added. The Google Search Console verification file was preserved.
 
-Analytics now emits non-PII `dataLayer` events for CTA clicks, service-card clicks, enquiry-form stages, successful leads and 404 views. The GTM container `GTM-NJLGJNVT` is connected to GA4 measurement ID `G-R07KSHHPVJ` (property `563226984`). The container already has GA4 configuration and enhanced measurement, but the **custom triggers and GA4 event tags for the new events still need to be created in the GTM UI**.
+Analytics now emits non-PII `dataLayer` events for CTA clicks, service-card clicks, enquiry-form stages, successful leads and 404 views. The GTM container `GTM-NJLGJNVT` is connected to GA4 measurement ID `G-R07KSHHPVJ` (property `563226984`). Container version 2 adds the custom Data Layer variables, triggers and GA4 event tags for those events; it was published on 28 November 2026, and `generate_lead` is registered as a GA4 key event.
 
 A full QA pass covered eleven pages at 320, 375, 390, 768, 1024 and 1440 px: no horizontal overflow, no broken links or assets, no page JavaScript errors, working mobile menus, working form states and valid JSON-LD. No code changes were needed after QA.
 
-**Status:** implementation complete on the feature branch; PR targets `main`; the branch has not been merged and `main`/the live site are unchanged.
+**Status:** implementation complete and deployed to `main`. The live site serves the ten pages and the published `GTM-NJLGJNVT` container.
 
 ---
 
@@ -43,15 +43,15 @@ A full QA pass covered eleven pages at 320, 375, 390, 768, 1024 and 1440 px: no 
 - Google Business Profile setup and review generation.
 - Invented case studies, client names, testimonials or performance claims.
 - Backend changes to the enquiry endpoint.
-- Changes to the live `main` branch outside a reviewed pull request.
-- Configuring the GTM container itself (requires account access).
+- Changes to the live `main` branch outside a reviewed pull request, except the post-deployment GTM cleanup in `d410691`.
+- Configuring the GTM container itself was initially out of scope; it was completed after launch (see section 8).
 
 ### Constraints and notes
 
 - The site is static HTML on GitHub Pages. There is no CMS, server-side rendering or database.
 - The enquiry form posts cross-origin to `https://computer.co.ke/portfolio-enquiry.php`. Live delivery was not tested during QA because that would send a real enquiry; it is a post-deployment check.
 - The weighing, fleet and M-Pesa pages state real dependencies rather than promising capabilities the site cannot confirm: hardware/protocol access, Safaricom Daraja credentials, production approval and third-party costs.
-- The custom GTM event tags are not configured in the container. The repository can emit `dataLayer` events, but it cannot create GTM triggers or GA4 tags without GTM account access.
+- The GTM container is configured and published (version 2): 14 Data Layer variables, 9 Custom Event triggers and 9 GA4 Event tags. The repository emits the matching `dataLayer` events.
 
 ---
 
@@ -215,17 +215,20 @@ The pages avoid generic filler and avoid claims that cannot be supported. The we
 - No name, email, phone or message text is sent to `dataLayer`. Tests with fake values confirmed no PII.
 - Custom form events are prefixed `enquiry_` to avoid colliding with GA4 enhanced measurement's automatic `form_start`/`form_submit`.
 
-### GTM setup still required
+> `gtag.js` drops a custom `page_path` parameter. The 404 path is still available as GA4's automatic `dp` (`document path`).
 
-The container has no custom triggers/tags for `cta_click`, `service_click`, `generate_lead`, `enquiry_form_*` or `404_view` yet. In GTM:
+### GTM configuration (published)
 
-1. Create Data Layer Variables for the parameters above.
-2. Create Custom Event triggers for each event name.
-3. Create GA4 Event tags using measurement ID `G-R07KSHHPVJ`; map each event name and parameter.
-4. Mark `generate_lead` as a key event/conversion in GA4.
-5. Leave `form_start`/`form_submit` to enhanced measurement. Use `enquiry_form_start`/`enquiry_form_submit` only if you need the richer parameters.
+Container version **2 — “Add GA4 event tags, custom event triggers, and Data Layer variables”** was published on 28 November 2026. It contains:
 
-Suggested tags:
+- 14 Data Layer variables: `DLV_cta_location`, `DLV_cta_text`, `DLV_cta_type`, `DLV_service_page`, `DLV_link_url`, `DLV_service_link_text`, `DLV_service_link_url`, `DLV_form_name`, `DLV_lead_source`, `DLV_interest`, `DLV_error_type`, `DLV_reason`, `DLV_page_path`, `DLV_referrer_host`.
+- 9 Custom Event triggers, one per event name.
+- 9 GA4 Event tags targeting `G-R07KSHHPVJ`, with the parameter mapping below.
+- The GA4 configuration tag and enhanced measurement were left in place.
+
+`generate_lead` is registered as a GA4 key event/conversion in property `563226984`. Leave `form_start`/`form_submit` to enhanced measurement; the custom `enquiry_form_*` events are separate.
+
+Published tags:
 
 | GA4 event | Trigger | Parameters |
 |---|---|---|
@@ -237,11 +240,18 @@ Suggested tags:
 | `enquiry_form_validation_error` | Custom Event `enquiry_form_validation_error` | `form_name`, `service_page` |
 | `enquiry_form_error` | Custom Event `enquiry_form_error` | `form_name`, `error_type`, `service_page` |
 | `enquiry_form_fallback_email` | Custom Event `enquiry_form_fallback_email` | `form_name`, `reason`, `service_page` |
-| `404_view` | Custom Event `404_view` | `page_path`, `referrer_host` |
+| `404_view` | Custom Event `404_view` | `referrer_host`; GA4's automatic `dp` carries the path (gtag.js drops a custom `page_path`) |
 
 ### Testing note
 
-GTM and GA4 network requests were blocked during browser tests so no test pageviews or events reached the live property. The form `fetch` was stubbed so no real lead was sent. All events above were verified in `dataLayer`.
+The published container was verified in four ways:
+
+- `versions:live` reports 10 tags, 9 triggers and 14 variables; the public `gtm.js` serves all 9 `__gaawe` event tags.
+- A headless Chromium run pushed controlled `cta_click` and `generate_lead` events. GA4 received `cta_click` with all five parameters and `generate_lead` with all four; `generate_lead` carried `_c=1`, confirming the key-event setting.
+- A live-site run confirmed a `page_view` collect hit for `G-R07KSHHPVJ`.
+- A live 404 run confirmed a `404_view` hit with `referrer_host=direct`; the requested path appeared as GA4's automatic `dp`. gtag.js drops a custom `page_path` parameter, so the tag's path mapping is redundant with `dp`.
+
+The test events used `service_page=qa-test-page` and `lead_source=qa_test`, so they can be ignored in Realtime. No name, email, phone or message text was sent. GTM Preview and the GA4 Realtime UI require an interactive Google login, so those UI checks remain manual.
 
 ---
 
@@ -275,20 +285,16 @@ The live form endpoint was not exercised. Add a controlled test enquiry after de
 
 ## 10. Deployment
 
-The branch is `seo/kenya-service-pages`; the PR targets `main`. Do not push directly to `main`.
+Deployment is complete.
 
-Recommended order:
+- The feature branch was merged to `main` in `777fb4d`.
+- GitHub Pages deployed successfully from `main`.
+- `.nojekyll` and `google49739379e0105e77.html` return 200.
+- All ten indexable URLs return 200; `/sitemap.xml` lists ten URLs; `/robots.txt` points to the sitemap; non-slash service URLs return 301; unknown URLs return 404 with `404.html`.
+- GTM container `GTM-NJLGJNVT` version 2 was published on 28 November 2026.
+- The site loads only `GTM-NJLGJNVT`; the unused `GTM-MN5QBKRT` fallback was removed in `d410691`.
 
-1. Review and merge the PR.
-2. Wait for the GitHub Pages build from `main`.
-3. Check that `.nojekyll` and `google49739379e0105e77.html` are present.
-4. Verify all ten URLs, sitemap, robots, 404 and redirects.
-5. Create/publish GTM triggers and tags.
-6. Submit the sitemap and request indexing in Search Console.
-7. Submit a controlled test enquiry and verify delivery.
-8. Monitor GA4, Search Console and 404s for 30 days.
-
-See `POST-DEPLOYMENT-CHECKLIST.md` for the detailed checklist.
+Remaining manual checks are in `POST-DEPLOYMENT-CHECKLIST.md`: Search Console submission, a controlled enquiry delivery test, and GTM Preview/GA4 Realtime confirmation.
 
 ---
 
@@ -296,7 +302,7 @@ See `POST-DEPLOYMENT-CHECKLIST.md` for the detailed checklist.
 
 ### Limitations
 
-- GTM custom triggers/tags and the GA4 key event are not configured yet.
+- GTM Preview and GA4 Realtime were not checked from the build environment because they require an interactive Google login; the container was verified through the API and network-level tests.
 - The live form endpoint was not tested to avoid sending a real enquiry.
 - Search Console submission, indexing and Core Web Vitals monitoring happen after deployment.
 - The cooperative page title is 68 characters; it is within the QA limit but may truncate in some SERPs.
@@ -326,8 +332,11 @@ See `POST-DEPLOYMENT-CHECKLIST.md` for the detailed checklist.
 | `0e47097` | Farm, weighing, fleet, property, client portal, M-Pesa and automation pages |
 | `dd845bc` | Technical SEO, OG image, 404, robots and `.nojekyll` |
 | `76ded24` | GTM `dataLayer` events and Search Console preservation |
+| `777fb4d` | Merged PR #1: SEO service pages, technical SEO and analytics |
+| `7978c93` | Added a temporary GTM-MN5QBKRT fallback container |
+| `d410691` | Removed the unused fallback; site uses only GTM-NJLGJNVT |
 | this report commit | Implementation report and post-deployment checklist |
 
-**Branch:** `seo/kenya-service-pages`  
-**Target:** `main`  
-**Live site:** unchanged until the PR is merged.
+**Branch:** `main`  
+**Live site:** https://assesadouglas.github.io/  
+**GTM:** `GTM-NJLGJNVT`, published version 2 on 28 November 2026.

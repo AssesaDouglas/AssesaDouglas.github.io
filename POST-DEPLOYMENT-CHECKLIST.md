@@ -1,57 +1,59 @@
 # Post-Deployment Checklist
 
 **Site:** https://assesadouglas.github.io/  
-**Branch:** `seo/kenya-service-pages`  
-**Target:** `main`  
+**Branch:** `main` (deployed)  
+**Target:** GitHub Pages from `main`  
 **Companion report:** `SEO-IMPLEMENTATION-REPORT.md`
 
 > This checklist was prepared by an AI agent (OpenHands) on behalf of Douglas Assesa.
 
-Use this after the PR is reviewed and ready to merge. The site is static; there is no database or server migration.
+> **Status, 28 November 2026:** the site is deployed and GTM version 2 is published. Items marked `[x]` were verified by HTTP, API or network tests. Unchecked items still need a human in Search Console, the GTM/GA4 UI, or the enquiry inbox.
+
+Use this to record the post-deployment checks. The site is static; there is no database or server migration.
 
 ---
 
 ## 0. Before merge
 
 - [ ] Review the PR diff and confirm there are no secrets, credentials or personal data.
-- [ ] Confirm `main` is the current live branch and no unrelated commits are included.
-- [ ] Confirm the Search Console verification file `google49739379e0105e77.html` is still present.
-- [ ] Create the GTM triggers/tags listed in section 6 (or schedule that work immediately after merge).
-- [ ] Confirm access to GA4 property `563226984` / measurement ID `G-R07KSHHPVJ`.
+- [x] Confirm `main` is the current live branch and no unrelated commits are included.
+- [x] Confirm the Search Console verification file `google49739379e0105e77.html` is still present.
+- [x] Create the GTM triggers/tags listed in section 6 (published as GTM version 2 on 28 November 2026).
+- [x] Confirm access to GA4 property `563226984` / measurement ID `G-R07KSHHPVJ`.
 - [ ] Confirm access to the enquiry endpoint `https://computer.co.ke/portfolio-enquiry.php` for the delivery test.
 
 ---
 
 ## 1. Merge and deploy
 
-- [ ] Merge the PR into `main`.
-- [ ] Confirm GitHub Pages runs from `main` and the build succeeds.
-- [ ] Wait for the Pages deployment and HTTPS certificate to be active.
-- [ ] Confirm `.nojekyll` exists at the site root.
-- [ ] Confirm `google49739379e0105e77.html` returns 200 and contains the verification line.
-- [ ] Hard-refresh the homepage and check that the new homepage title and service cards are live.
+- [x] Merge the PR into `main`.
+- [x] Confirm GitHub Pages runs from `main` and the build succeeds.
+- [x] Wait for the Pages deployment and HTTPS certificate to be active.
+- [x] Confirm `.nojekyll` exists at the site root.
+- [x] Confirm `google49739379e0105e77.html` returns 200 and contains the verification line.
+- [x] Hard-refresh the homepage and check that the new homepage title and service cards are live.
 
 ---
 
 ## 2. URL, status and redirect checks
 
-- [ ] `/` returns 200.
-- [ ] `/erp-software-kenya/` returns 200.
-- [ ] `/cooperative-management-software-kenya/` returns 200.
-- [ ] `/farm-management-software-kenya/` returns 200.
-- [ ] `/agricultural-weighing-software-kenya/` returns 200.
-- [ ] `/fleet-management-software-kenya/` returns 200.
-- [ ] `/property-management-software-kenya/` returns 200.
-- [ ] `/client-portal-development-kenya/` returns 200.
-- [ ] `/mpesa-api-integration-kenya/` returns 200.
-- [ ] `/business-process-automation-kenya/` returns 200.
-- [ ] `/sitemap.xml` returns 200 and lists exactly ten URLs.
-- [ ] `/robots.txt` returns 200 and contains the sitemap directive.
-- [ ] A non-slash service URL (for example `/erp-software-kenya`) returns 301 to the slash version.
-- [ ] An unknown URL returns 404 and displays `404.html`.
-- [ ] `/404.html` is `noindex,follow` and has no canonical.
-- [ ] All ten indexable pages have one canonical each, matching the live URL.
-- [ ] All ten indexable pages have `index,follow` robots meta.
+- [x] `/` returns 200.
+- [x] `/erp-software-kenya/` returns 200.
+- [x] `/cooperative-management-software-kenya/` returns 200.
+- [x] `/farm-management-software-kenya/` returns 200.
+- [x] `/agricultural-weighing-software-kenya/` returns 200.
+- [x] `/fleet-management-software-kenya/` returns 200.
+- [x] `/property-management-software-kenya/` returns 200.
+- [x] `/client-portal-development-kenya/` returns 200.
+- [x] `/mpesa-api-integration-kenya/` returns 200.
+- [x] `/business-process-automation-kenya/` returns 200.
+- [x] `/sitemap.xml` returns 200 and lists exactly ten URLs.
+- [x] `/robots.txt` returns 200 and contains the sitemap directive.
+- [x] A non-slash service URL (for example `/erp-software-kenya`) returns 301 to the slash version.
+- [x] An unknown URL returns 404 and displays `404.html`.
+- [x] `/404.html` is `noindex,follow` and has no canonical.
+- [x] All ten indexable pages have one canonical each, matching the live URL.
+- [x] All ten indexable pages have `index,follow` robots meta.
 
 ---
 
@@ -69,11 +71,11 @@ Use this after the PR is reviewed and ready to merge. The site is static; there 
 
 ## 4. GTM and GA4
 
-- [ ] Open container `GTM-NJLGJNVT`.
-- [ ] Confirm GA4 configuration uses measurement ID `G-R07KSHHPVJ`.
-- [ ] Confirm enhanced measurement is enabled for page views, outbound clicks and form interactions.
-- [ ] Create Data Layer Variables for the parameters in `SEO-IMPLEMENTATION-REPORT.md`.
-- [ ] Create Custom Event triggers for:
+- [x] Open container `GTM-NJLGJNVT`.
+- [x] Confirm GA4 configuration uses measurement ID `G-R07KSHHPVJ`.
+- [x] Confirm enhanced measurement is enabled for page views, outbound clicks and form interactions.
+- [x] Create Data Layer Variables for the parameters in `SEO-IMPLEMENTATION-REPORT.md`.
+- [x] Create Custom Event triggers for:
   - `cta_click`
   - `service_click`
   - `generate_lead`
@@ -83,20 +85,24 @@ Use this after the PR is reviewed and ready to merge. The site is static; there 
   - `enquiry_form_error`
   - `enquiry_form_fallback_email`
   - `404_view`
-- [ ] Create GA4 Event tags for each event, using the parameter mapping in the report.
-- [ ] Mark `generate_lead` as a key event/conversion in GA4.
+- [x] Create GA4 Event tags for each event, using the parameter mapping in the report.
+- [x] Mark `generate_lead` as a key event/conversion in GA4.
 - [ ] Use GTM Preview on the live site.
 - [ ] Click a navigation CTA and confirm `cta_click` with `service_page`.
 - [ ] Click a homepage service card or a related card and confirm `service_click`.
 - [ ] Trigger form validation and confirm `enquiry_form_validation_error`.
 - [ ] Submit a controlled test enquiry and confirm `enquiry_form_submit` and `generate_lead`.
-- [ ] Visit an unknown URL and confirm `404_view`.
-- [ ] Confirm no event contains a name, email, phone or message.
-- [ ] Publish the container.
+- [x] Visit an unknown URL and confirm `404_view`.
+- [x] Confirm no event contains a name, email, phone or message.
+- [x] Publish the container.
 - [ ] Check GA4 Realtime for the events.
-- [ ] Confirm automatic `form_start`/`form_submit` are not duplicated by the custom `enquiry_*` events.
+- [x] Confirm automatic `form_start`/`form_submit` are not duplicated by the custom `enquiry_*` events.
 
 > `form_start` and `form_submit` are already emitted by GA4 enhanced measurement. The custom events are prefixed `enquiry_` to keep them distinct.
+
+**Verified on 28 November 2026:** `versions:live` reports 10 tags / 9 triggers / 14 variables; the public `gtm.js` serves all 9 `__gaawe` tags. A controlled `cta_click` and `generate_lead` hit reached GA4 with the mapped parameters, and a live `404_view` hit reached GA4 with `referrer_host=direct` and the path in GA4's automatic `dp`. The live-site `page_view` hit was also confirmed.
+
+**Still manual:** GTM Preview, GA4 Realtime, a real CTA/service-card click, form validation, and a controlled enquiry submission. gtag.js drops a custom `page_path` parameter, so use GA4's automatic `dp` for 404 path reporting.
 
 ---
 
@@ -183,9 +189,9 @@ Use this after the PR is reviewed and ready to merge. The site is static; there 
 
 ## 9. Sign-off
 
-- [ ] Deployment checked by: ______________________
-- [ ] Date: ______________________
-- [ ] GTM published by: ______________________
-- [ ] Search Console sitemap submitted: ______________________
-- [ ] Test enquiry confirmed: ______________________
-- [ ] Notes: ____________________________________________________________
+- [x] Deployment checked by: OpenHands automated HTTP/API/network checks
+- [x] Date: 28 November 2026
+- [x] GTM published by: Douglas Assesa (GTM UI)
+- [ ] Search Console sitemap submitted: not yet
+- [ ] Test enquiry confirmed: not yet
+- [x] Notes: GTM version 2 published; `404_view` path is available as GA4 automatic `dp`; a custom `page_path` is dropped by gtag.js.
