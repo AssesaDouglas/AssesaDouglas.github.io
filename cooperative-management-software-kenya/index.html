@@ -91,12 +91,11 @@
   ]
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJLGJNVT"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJLGJNVT"></script>
 </head>
 <body data-service="cooperative-management-software-kenya">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -152,7 +151,7 @@
         <p class="lead">A cooperative runs on trust. Every farmer's delivery, weight, grade, deduction and payment must reconcile — and every member should be able to see how their payment was calculated. I build cooperative management systems around that reality.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/#contact" data-cta="coop-hero">Discuss your cooperative system <span aria-hidden="true">→</span></a>
-          <a class="btn btn-outline" href="#workflow">See how it works</a>
+          <a class="btn btn-outline" data-cta="cooperative-management-software-kenya-hero-secondary" href="#workflow">See how it works</a>
         </div>
         <div class="hero-note">Farmer records · Produce collection · Weighing · Payments and statements · Buyer orders</div>
       </div>
@@ -474,7 +473,7 @@
         <a class="btn btn-outline" href="mailto:douglas@computer.co.ke" data-cta="coop-email">Email Douglas</a>
         <a class="btn btn-outline" href="https://wa.me/254734220002" target="_blank" rel="noopener" data-cta="coop-whatsapp">WhatsApp</a>
       </div>
-      <p class="cta-note">Prefer to start with a question? Email <a href="mailto:douglas@computer.co.ke">douglas@computer.co.ke</a> or message WhatsApp on 0734 220 002.</p>
+      <p class="cta-note">Prefer to start with a question? Email <a href="mailto:douglas@computer.co.ke" data-cta="cooperative-management-software-kenya-cta-note-email">douglas@computer.co.ke</a> or message WhatsApp on 0734 220 002.</p>
     </div>
   </section>
 
@@ -497,9 +496,9 @@
       <div>
         <h3>Contact</h3>
         <ul>
-          <li><a href="mailto:douglas@computer.co.ke">douglas@computer.co.ke</a></li>
-          <li><a href="https://wa.me/254734220002" target="_blank" rel="noopener">WhatsApp 0734 220 002</a></li>
-          <li><a href="/#contact">Project enquiry</a></li>
+          <li><a data-cta="footer-email" href="mailto:douglas@computer.co.ke">douglas@computer.co.ke</a></li>
+          <li><a data-cta="footer-whatsapp" href="https://wa.me/254734220002" target="_blank" rel="noopener">WhatsApp 0734 220 002</a></li>
+          <li><a data-cta="footer-contact" href="/#contact">Project enquiry</a></li>
         </ul>
       </div>
     </div>
@@ -507,5 +506,6 @@
   </div>
 </footer>
 <script src="/assets/seo.js" defer></script>
+<script src="/assets/tracking.js" defer></script>
 </body>
 </html>

@@ -61,16 +61,4 @@
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest('a[data-cta]');
-    if (!link) return;
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'cta_click',
-      cta_location: link.getAttribute('data-cta') || '',
-      service_page: document.body.getAttribute('data-service') || document.title,
-      link_url: link.href
-    });
-  });
 })();

@@ -6,6 +6,16 @@
   <meta name="theme-color" content="#0b1726">
   <meta name="robots" content="noindex,follow">
   <title>Page not found | Douglas Assesa</title>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    window.dataLayer.push({
+      event: '404_view',
+      page_path: location.pathname,
+      referrer_host: document.referrer ? document.referrer.split('/')[2] || 'direct' : 'direct'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJLGJNVT"></script>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -36,25 +46,26 @@
     .contact a{color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:3px}
   </style>
 </head>
-<body>
+<body data-service="404">
   <div class="wrap">
     <div class="brand">DOUGLAS<span>.</span>ASSESA</div>
     <p class="code">404</p>
     <h1>This page could not be found.</h1>
     <p>The page you were looking for may have moved or never existed. Head back to the main site, or jump to a service page below.</p>
-    <a class="btn" href="/">Back to home <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn" href="/" data-cta="404-home">Back to home <span aria-hidden="true">&rarr;</span></a>
     <div class="links">
       <p class="links-label">Popular pages</p>
-      <a href="/erp-software-kenya/">ERP software</a>
-      <a href="/cooperative-management-software-kenya/">Cooperatives</a>
-      <a href="/farm-management-software-kenya/">Farm management</a>
-      <a href="/fleet-management-software-kenya/">Fleet management</a>
-      <a href="/property-management-software-kenya/">Property management</a>
-      <a href="/client-portal-development-kenya/">Client portals</a>
-      <a href="/mpesa-api-integration-kenya/">M-Pesa integration</a>
-      <a href="/business-process-automation-kenya/">Automation</a>
+      <a href="/erp-software-kenya/" data-cta="404-service-erp">ERP software</a>
+      <a href="/cooperative-management-software-kenya/" data-cta="404-service-cooperative">Cooperatives</a>
+      <a href="/farm-management-software-kenya/" data-cta="404-service-farm">Farm management</a>
+      <a href="/fleet-management-software-kenya/" data-cta="404-service-fleet">Fleet management</a>
+      <a href="/property-management-software-kenya/" data-cta="404-service-property">Property management</a>
+      <a href="/client-portal-development-kenya/" data-cta="404-service-client-portal">Client portals</a>
+      <a href="/mpesa-api-integration-kenya/" data-cta="404-service-mpesa">M-Pesa integration</a>
+      <a href="/business-process-automation-kenya/" data-cta="404-service-automation">Automation</a>
     </div>
-    <p class="contact">Still stuck? <a href="/#contact">Send a project enquiry</a> or <a href="https://wa.me/254734220002" target="_blank" rel="noopener">WhatsApp 0734 220 002</a>.</p>
+    <p class="contact">Still stuck? <a href="/#contact" data-cta="404-contact">Send a project enquiry</a> or <a href="https://wa.me/254734220002" target="_blank" rel="noopener" data-cta="404-whatsapp">WhatsApp 0734 220 002</a>.</p>
   </div>
+  <script src="/assets/tracking.js" defer></script>
 </body>
 </html>
