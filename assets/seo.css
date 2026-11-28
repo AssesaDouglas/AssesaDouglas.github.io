@@ -196,3 +196,9 @@ p{margin:0 0 18px}
 
 /* keep long mobile menus usable on short screens */
 @media(max-width:900px){.mobile-menu{max-height:calc(100vh - 96px);overflow-y:auto}}
+
+/* grouped mobile service navigation */
+@media(max-width:900px){
+  .mobile-service-links{display:grid;gap:2px;padding:2px 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+  .mobile-service-label{display:block;padding:10px 16px 4px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7b8a9b}
+}
