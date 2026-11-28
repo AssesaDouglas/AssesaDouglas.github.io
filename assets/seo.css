@@ -193,3 +193,6 @@ p{margin:0 0 18px}
 @media(max-width:900px){.workflow.workflow-4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.workflow.workflow-4{grid-template-columns:1fr}}
 .footer .brand{color:#fff}
+
+/* keep long mobile menus usable on short screens */
+@media(max-width:900px){.mobile-menu{max-height:calc(100vh - 96px);overflow-y:auto}}
