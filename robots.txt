@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Internal research files, not public landing pages
+Disallow: /SEO-KEYWORD-RESEARCH-KE.md
+Disallow: /seo-keywords-kenya.csv
+
 Sitemap: https://assesadouglas.github.io/sitemap.xml

@@ -1,12 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-KE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1726">
   <meta name="robots" content="noindex,follow">
   <title>Page not found | Douglas Assesa</title>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    window.dataLayer.push({
+      event: '404_view',
+      page_path: location.pathname,
+      referrer_host: document.referrer ? document.referrer.split('/')[2] || 'direct' : 'direct'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJLGJNVT"></script>
   <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <style>
     :root{--navy:#0b1726;--teal:#25c2a0;--mint:#b9f3e5;--muted:#aab8c7}
@@ -27,15 +38,34 @@
       font-weight:700;font-size:.92rem;text-decoration:none;background:var(--teal);color:#06251f;
       box-shadow:0 8px 24px rgba(37,194,160,.2)}
     .btn:hover{background:#48d7b7}
+    .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px 0 0}
+    .links-label{width:100%;font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mint);margin:0 0 4px;font-weight:700}
+    .links a{font-size:.8rem;color:#d5e2ea;text-decoration:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 12px}
+    .links a:hover{border-color:var(--teal);color:var(--mint)}
+    .contact{font-size:.85rem;color:#aab8c7;margin:22px 0 0}
+    .contact a{color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:3px}
   </style>
 </head>
-<body>
+<body data-service="404">
   <div class="wrap">
     <div class="brand">DOUGLAS<span>.</span>ASSESA</div>
     <p class="code">404</p>
     <h1>This page could not be found.</h1>
-    <p>The page you were looking for may have moved or never existed. Head back to the main site to keep exploring.</p>
-    <a class="btn" href="/">Back to home <span aria-hidden="true">&rarr;</span></a>
+    <p>The page you were looking for may have moved or never existed. Head back to the main site, or jump to a service page below.</p>
+    <a class="btn" href="/" data-cta="404-home">Back to home <span aria-hidden="true">&rarr;</span></a>
+    <div class="links">
+      <p class="links-label">Popular pages</p>
+      <a href="/erp-software-kenya/" data-cta="404-service-erp">ERP software</a>
+      <a href="/cooperative-management-software-kenya/" data-cta="404-service-cooperative">Cooperatives</a>
+      <a href="/farm-management-software-kenya/" data-cta="404-service-farm">Farm management</a>
+      <a href="/fleet-management-software-kenya/" data-cta="404-service-fleet">Fleet management</a>
+      <a href="/property-management-software-kenya/" data-cta="404-service-property">Property management</a>
+      <a href="/client-portal-development-kenya/" data-cta="404-service-client-portal">Client portals</a>
+      <a href="/mpesa-api-integration-kenya/" data-cta="404-service-mpesa">M-Pesa integration</a>
+      <a href="/business-process-automation-kenya/" data-cta="404-service-automation">Automation</a>
+    </div>
+    <p class="contact">Still stuck? <a href="/#contact" data-cta="404-contact">Send a project enquiry</a> or <a href="https://wa.me/254734220002" target="_blank" rel="noopener" data-cta="404-whatsapp">WhatsApp 0734 220 002</a>.</p>
   </div>
+  <script src="/assets/tracking.js" defer></script>
 </body>
 </html>
