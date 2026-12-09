@@ -636,7 +636,6 @@
 
       var data = new FormData(form);
       var interest = data.get('need') || 'not_specified';
-      stampTime();
       track('enquiry_form_submit', { interest: interest });
       sendToLtrms(data);
       var emailData = new FormData(form);
