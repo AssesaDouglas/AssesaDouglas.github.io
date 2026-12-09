@@ -398,17 +398,28 @@
           <div class="contact-option"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>Based in</small><strong>Nairobi, Kenya · Working with organisations across Kenya</strong></div></div>
         </div>
       </div>
-      <form class="contact-form" id="projectForm" data-ltrms-form>
+      <form class="contact-form" id="projectForm" name="project_enquiry">
         <h3 style="font-size:1.55rem;margin:0 0 8px">Tell me about your project</h3><p style="font-size:.88rem;color:#718094;margin:0 0 23px">A few details will help make the first conversation useful.</p>
         <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" name="_t" id="formTs" value="">
         <div class="form-grid">
-          <div class="field"><label for="name">Your name *</label><input id="name" name="name" required placeholder="Name"></div>
-          <div class="field"><label for="organisation">Business / organisation</label><input id="organisation" name="organisation" placeholder="Organisation name"></div>
-          <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
-          <div class="field"><label for="phone">Phone / WhatsApp *</label><input id="phone" name="phone" type="tel" required placeholder="+254..."></div>
+          <div class="field"><label for="name">Your name *</label><input id="name" name="name" required autocomplete="name" placeholder="Name"></div>
+          <div class="field"><label for="organisation">Business / organisation</label><input id="organisation" name="organisation" autocomplete="organization" placeholder="Organisation name"></div>
+          <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="phone">Phone / WhatsApp *</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+254..."></div>
+          <div class="field"><label for="job_title">Your role</label><input id="job_title" name="job_title" list="jobTitleList" autocomplete="organization-title" placeholder="e.g. Operations Manager"><datalist id="jobTitleList"><option value="Owner / Founder"><option value="CEO / Managing Director"><option value="Director / Head of Department"><option value="Manager"><option value="Finance / Operations"><option value="IT / Technical"><option value="Other"></datalist></div>
+          <div class="field"><label for="industry">Industry</label><select id="industry" name="industry"><option value="">Select your industry</option><option value="technology">Technology / software</option><option value="logistics">Logistics / transport</option><option value="manufacturing">Manufacturing</option><option value="retail">Retail / wholesale</option><option value="healthcare">Healthcare</option><option value="finance">Finance / insurance</option><option value="education">Education</option><option value="agriculture">Agriculture / cooperative</option><option value="real_estate">Property / real estate</option><option value="professional_services">Professional services</option><option value="other">Other</option></select></div>
+          <div class="field"><label for="country">Country</label><select id="country" name="country"><option value="KE" selected>Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="RW">Rwanda</option><option value="OT">Other</option></select></div>
+          <div class="field"><label for="city">City / town</label><input id="city" name="city" autocomplete="address-level2" placeholder="e.g. Nairobi"></div>
+          <div class="field"><label for="budget_range">Indicative budget (KES)</label><select id="budget_range" name="budget_range"><option value="">Not sure yet</option><option value="under_100k">Under KES 100,000</option><option value="100k_500k">KES 100,000 – 499,999</option><option value="500k_1m">KES 500,000 – 999,999</option><option value="1m_5m">KES 1M – 4.9M</option><option value="5m_plus">KES 5M+</option></select></div>
+          <div class="field"><label for="timeline">When do you want to start?</label><select id="timeline" name="timeline"><option value="">Not sure yet</option><option value="immediate">Immediately</option><option value="1_3_months">Within 1–3 months</option><option value="3_6_months">Within 3–6 months</option><option value="6_12_months">Within 6–12 months</option><option value="later">Later / no fixed date</option></select></div>
           <div class="field full"><label for="need">What do you need help with?</label><select id="need" name="need"><option value="">Select the closest match</option><option>Custom ERP / business management system</option><option>Agricultural or cooperative management</option><option>Fleet / transport management</option><option>Property / rental management</option><option>Client portal / document workflow</option><option>Business process automation / integration</option><option>Not sure yet — help me define it</option></select></div>
           <div class="field full"><label for="message">What problem are you trying to solve? *</label><textarea id="message" name="message" required placeholder="Tell me how you currently handle this work, what is difficult and what a better outcome would look like."></textarea></div>
+          <div class="field full" style="gap:10px">
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;font-weight:500;color:#5b6a7c"><input type="checkbox" id="whatsapp_opt_in" name="whatsapp_opt_in" value="1" checked style="width:auto;margin-top:4px"><span>This phone number is on WhatsApp.</span></label>
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;font-weight:500;color:#5b6a7c"><input type="checkbox" id="consent" name="consent" value="1" style="width:auto;margin-top:4px"><span>I’m happy to receive occasional updates from Douglas Assesa. I can unsubscribe at any time.</span></label>
+            <small style="color:#748195;font-size:.75rem">Your details are used only to respond to this enquiry.</small>
+          </div>
         </div>
         <button class="btn btn-primary" type="submit" style="width:100%" data-cta="homepage-form-submit">Send my project enquiry <span>→</span></button>
         <p class="form-hint" id="formHint">Your details go straight to Douglas. Prefer to chat? Use the WhatsApp number on the left.</p>
@@ -426,6 +437,15 @@
     // Server-side enquiry handler (PHP, reusing the Ayaz security + mailer
     // stack). When empty, the form falls back to opening the visitor's email app.
     var FORM_ENDPOINT = 'https://computer.co.ke/portfolio-enquiry.php';
+    var LTRMS_SITE_KEY = 'e0da77fab01419f9abe8d5480ce81b1b';
+    var LTRMS_DEFAULT_BASE = 'https://ltrms.computer.co.ke';
+    var LTRMS_BUDGETS = {
+      under_100k: { min: 0, max: 99999 },
+      '100k_500k': { min: 100000, max: 499999 },
+      '500k_1m': { min: 500000, max: 999999 },
+      '1m_5m': { min: 1000000, max: 4999999 },
+      '5m_plus': { min: 5000000, max: 100000000 }
+    };
 
     var CONTACT_EMAIL = 'douglas@computer.co.ke';
     // Phone number is assembled at runtime from a base64 token so it never
@@ -503,11 +523,85 @@
       hint.style.color = isError ? '#b42318' : '#748195';
     }
 
+    function ltrmsEndpoint() {
+      var script = document.querySelector('script[data-site="' + LTRMS_SITE_KEY + '"]');
+      var base = LTRMS_DEFAULT_BASE;
+      if (script && script.src) {
+        base = script.src.replace(/\/assets\/js\/ltrms-track\.js(?:\?.*)?$/, '');
+      }
+      return base + '/track/' + encodeURIComponent(LTRMS_SITE_KEY);
+    }
+
+    function ltrmsStoredId(key) {
+      try { return window.localStorage.getItem(key); } catch (error) { return null; }
+    }
+
+    function ltrmsQueryValue(name) {
+      try { return new URLSearchParams(window.location.search).get(name); } catch (error) { return null; }
+    }
+
+    // The shared tracker forwards only a subset of fields; send the full lead
+    // payload directly so scoring receives industry, budget and timeline.
+    function sendToLtrms(data) {
+      var budget = LTRMS_BUDGETS[data.get('budget_range')] || {};
+      var payload = {
+        event_type: 'form_submit',
+        name: data.get('name') || null,
+        email: data.get('email') || null,
+        phone: data.get('phone') || null,
+        whatsapp: data.get('whatsapp_opt_in') ? (data.get('phone') || null) : null,
+        company: data.get('organisation') || null,
+        job_title: data.get('job_title') || null,
+        industry: data.get('industry') || null,
+        country: data.get('country') || 'KE',
+        city: data.get('city') || null,
+        budget_min: budget.min == null ? null : String(budget.min),
+        budget_max: budget.max == null ? null : String(budget.max),
+        currency: 'KES',
+        timeline: data.get('timeline') || null,
+        requirements: data.get('message') || null,
+        need: data.get('need') || null,
+        consent: data.get('consent') === '1',
+        path: window.location.pathname,
+        referrer: document.referrer || null,
+        visitor_id: ltrmsStoredId('ltrms_vid'),
+        session_id: ltrmsStoredId('ltrms_sid'),
+        form_id: form.id || null,
+        form_name: 'project_enquiry',
+        page_title: document.title,
+        language: document.documentElement.lang || 'en-KE'
+      };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach(function (key) {
+        var value = ltrmsQueryValue(key);
+        if (value) payload[key] = value;
+      });
+      try {
+        fetch(ltrmsEndpoint(), {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      } catch (error) {
+        // Never block the email enquiry if the CRM endpoint is unavailable.
+      }
+    }
+
     function buildSummary(data) {
       return 'Name: ' + data.get('name') + '\n' +
         'Organisation: ' + data.get('organisation') + '\n' +
         'Email: ' + data.get('email') + '\n' +
         'Phone: ' + data.get('phone') + '\n' +
+        'Role: ' + (data.get('job_title') || '') + '\n' +
+        'Industry: ' + (data.get('industry') || '') + '\n' +
+        'Country: ' + (data.get('country') || '') + '\n' +
+        'City: ' + (data.get('city') || '') + '\n' +
+        'Budget: ' + (data.get('budget_range') || '') + '\n' +
+        'Timeline: ' + (data.get('timeline') || '') + '\n' +
+        'WhatsApp: ' + (data.get('whatsapp_opt_in') ? 'Yes' : 'No') + '\n' +
+        'Marketing consent: ' + (data.get('consent') ? 'Yes' : 'No') + '\n' +
         'Interested in: ' + data.get('need') + '\n\n' +
         'Problem / requirements:\n' + data.get('message');
     }
@@ -532,6 +626,7 @@
       var interest = data.get('need') || 'not_specified';
       stampTime();
       track('enquiry_form_submit', { interest: interest });
+      sendToLtrms(data);
 
       if (!FORM_ENDPOINT) { openMailto(data, 'endpoint_unavailable'); return; }
 
