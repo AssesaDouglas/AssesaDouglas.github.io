@@ -445,6 +445,19 @@
       '200k_500k': { min: 200000, max: 499999 },
       '500k_1m': { min: 500000, max: 1000000 }
     };
+    var BUDGET_LABELS = {
+      under_50k: 'Under KES 50,000',
+      '50k_200k': 'KES 50,000 – 200,000',
+      '200k_500k': 'KES 200,000 – 500,000',
+      '500k_1m': 'KES 500,000 – 1M'
+    };
+    var TIMELINE_LABELS = {
+      immediate: 'Immediately',
+      '1_3_months': 'Within 1–3 months',
+      '3_6_months': 'Within 3–6 months',
+      '6_12_months': 'Within 6–12 months',
+      later: 'Later / no fixed date'
+    };
 
     var CONTACT_EMAIL = 'douglas@computer.co.ke';
     // Phone number is assembled at runtime from a base64 token so it never
@@ -597,8 +610,8 @@
         'Industry: ' + (data.get('industry') || '') + '\n' +
         'Country: ' + (data.get('country') || '') + '\n' +
         'City: ' + (data.get('city') || '') + '\n' +
-        'Budget: ' + (data.get('budget_range') || '') + '\n' +
-        'Timeline: ' + (data.get('timeline') || '') + '\n' +
+        'Budget: ' + (BUDGET_LABELS[data.get('budget_range')] || data.get('budget_range') || '') + '\n' +
+        'Timeline: ' + (TIMELINE_LABELS[data.get('timeline')] || data.get('timeline') || '') + '\n' +
         'WhatsApp: ' + (data.get('whatsapp_opt_in') ? 'Yes' : 'No') + '\n' +
         'Marketing consent: ' + (data.get('consent') ? 'Yes' : 'No') + '\n' +
         'Interested in: ' + data.get('need') + '\n\n' +
@@ -626,6 +639,8 @@
       stampTime();
       track('enquiry_form_submit', { interest: interest });
       sendToLtrms(data);
+      var emailData = new FormData(form);
+      emailData.set('message', buildSummary(data));
 
       if (!FORM_ENDPOINT) { openMailto(data, 'endpoint_unavailable'); return; }
 
@@ -635,7 +650,7 @@
       fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
-        body: data
+        body: emailData
       }).then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (body) {
           if (response.ok && body.ok) {
